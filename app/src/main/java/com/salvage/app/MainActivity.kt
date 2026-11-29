@@ -82,6 +82,9 @@ class MainActivity : ComponentActivity() {
         refresh.setOnRefreshListener { scan() }
 
         findViewById<ImageButton>(R.id.settings).setOnClickListener { openSettings() }
+        findViewById<ImageButton>(R.id.market).setOnClickListener {
+            startActivity(Intent(this, MarketActivity::class.java))
+        }
         emptyAction.setOnClickListener { if (store.hasKeys) scan() else openSettings() }
 
         if (Build.VERSION.SDK_INT >= 33 &&
